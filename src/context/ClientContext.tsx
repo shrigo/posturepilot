@@ -54,7 +54,7 @@ export const clients: Record<ClientKey, Client> = {
     tier: 'Enterprise',
     allowedModules: [
       '/dashboard', '/dashboard/posture', '/dashboard/ai-risk', '/dashboard/appsec',
-      '/dashboard/php2shell',
+      '/dashboard/php2shell', '/dashboard/high-visibility',
       '/dashboard/cloud', '/dashboard/infosec', '/dashboard/dispatch', '/dashboard/server',
       '/dashboard/kpi', '/dashboard/identity', '/dashboard/network', '/dashboard/secure',
       '/dashboard/traffic', '/dashboard/ciso', '/dashboard/findings', '/dashboard/upload',
@@ -74,7 +74,7 @@ export const clients: Record<ClientKey, Client> = {
     assets: '9,450',
     tier: 'Professional',
     allowedModules: [
-      '/dashboard', '/dashboard/posture', '/dashboard/appsec', '/dashboard/php2shell',
+      '/dashboard', '/dashboard/posture', '/dashboard/appsec', '/dashboard/php2shell', '/dashboard/high-visibility',
       '/dashboard/cloud',
       '/dashboard/infosec', '/dashboard/server', '/dashboard/kpi', '/dashboard/identity',
       '/dashboard/network', '/dashboard/secure', '/dashboard/traffic', '/dashboard/ciso',
@@ -112,7 +112,7 @@ export const clients: Record<ClientKey, Client> = {
     tier: 'Enterprise',
     allowedModules: [
       '/dashboard', '/dashboard/posture', '/dashboard/ai-risk', '/dashboard/appsec',
-      '/dashboard/php2shell',
+      '/dashboard/php2shell', '/dashboard/high-visibility',
       '/dashboard/cloud', '/dashboard/infosec', '/dashboard/dispatch', '/dashboard/server',
       '/dashboard/kpi', '/dashboard/identity', '/dashboard/network', '/dashboard/secure',
       '/dashboard/traffic', '/dashboard/ciso', '/dashboard/findings', '/dashboard/upload',
@@ -132,7 +132,7 @@ export const clients: Record<ClientKey, Client> = {
     assets: '12,650',
     tier: 'Professional',
     allowedModules: [
-      '/dashboard', '/dashboard/posture', '/dashboard/appsec', '/dashboard/php2shell',
+      '/dashboard', '/dashboard/posture', '/dashboard/appsec', '/dashboard/php2shell', '/dashboard/high-visibility',
       '/dashboard/cloud',
       '/dashboard/infosec', '/dashboard/dispatch', '/dashboard/server', '/dashboard/kpi',
       '/dashboard/identity', '/dashboard/network', '/dashboard/secure', '/dashboard/traffic',

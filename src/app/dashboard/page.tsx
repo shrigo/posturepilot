@@ -14,6 +14,7 @@ import {
   frameworkScores
 } from '@/data/mockData';
 import { php2shellSummary } from '@/data/php2shell';
+import { highVisibilitySummary } from '@/data/highVisibility';
 import { 
   ResponsiveContainer, 
   PieChart, 
@@ -238,8 +239,20 @@ export default function OverviewPage() {
     { name: 'Server Health', score: isUnderAttack ? 15 : (activePostScore > 90 ? 100 : (currentClient.key === 'UR' ? 99 : Math.round((serverData.healthy / serverData.totalServers) * 100))), fill: '#16a34a', label: 'Host Availability' }
   ];
 
-  // 10 Security Control Cards Grid Mappings
+  const hv = highVisibilitySummary(currentClient.key);
+
+  // Security control cards. High Visibility is the October–December watch, PHP2Shell is the runtime detail.
   const modules = [
+    {
+      href: '/dashboard/high-visibility',
+      icon: '🛰️',
+      label: 'High Visibility',
+      color: '#9f1239',
+      stat: isUnderAttack ? '6 campaigns hot' : `${hv.open} open`,
+      sub: 'Git · Oracle · Fortinet · M365',
+      bg: 'linear-gradient(135deg,#fff1f2,#ffe4e6)',
+      progress: isUnderAttack ? 12 : hv.progress
+    },
     { 
       href: '/dashboard/php2shell', 
       icon: '🐘', 
@@ -850,7 +863,7 @@ export default function OverviewPage() {
         {/* RESPONSIVE SECURITY CONTROL MODULE GRID */}
         {/* ========================================================================= */}
         <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#475569', marginBottom: '1rem', marginTop: '1.5rem', display: 'flex', alignItems: 'center', gap: 6 }}>
-          ⚡ Security Control Modules & Sub-Telemetry <span style={{ fontSize: '0.7rem', fontWeight: 700, padding: '2px 8px', borderRadius: 10, background: '#eef2ff', color: '#4f46e5' }}>13 active layers</span>
+          ⚡ Security Control Modules & Sub-Telemetry <span style={{ fontSize: '0.7rem', fontWeight: 700, padding: '2px 8px', borderRadius: 10, background: '#eef2ff', color: '#4f46e5' }}>14 active layers</span>
         </h3>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1rem', marginBottom: '1rem' }}>

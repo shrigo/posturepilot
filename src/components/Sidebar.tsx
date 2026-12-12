@@ -6,6 +6,7 @@ import { useClient } from '@/context/ClientContext';
 import { useSession, signOut } from 'next-auth/react';
 
 const navItems = [
+  { href: '/dashboard/high-visibility', label: 'High Visibility', badge: 'WATCH' },
   { href: '/dashboard/php2shell', label: 'PHP2Shell',          badge: 'KEV' },
   { href: '/dashboard',          label: 'Command Center' },
   { href: '/dashboard/posture',  label: 'Security Posture',    badge: '3' },
