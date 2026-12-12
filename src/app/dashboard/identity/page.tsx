@@ -290,7 +290,7 @@ export default function IdentityPage() {
 
   return (
     <div className="page-content animate-in" style={{ paddingBottom: '2.5rem' }}>
-      
+
       {/* ── STICKY DIRECTORY SYNC BANNER ── */}
       <div className="sticky-alert-banner">
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
@@ -308,18 +308,18 @@ export default function IdentityPage() {
           <button
             onClick={handleResetSandbox}
             style={{
-              fontSize: '0.78rem', fontWeight: 800, color: '#7c3aed', background: 'rgba(255, 255, 255, 0.4)', 
+              fontSize: '0.78rem', fontWeight: 800, color: '#7c3aed', background: 'rgba(255, 255, 255, 0.4)',
               border: '1px solid #c084fc', padding: '0.5rem 1rem', borderRadius: 8, cursor: 'pointer',
               boxShadow: '0 2px 4px rgba(0,0,0,0.05)', display: 'flex', alignItems: 'center', gap: '4px'
             }}
           >
             🔄 Reset Sandbox
           </button>
-          <button 
+          <button
             onClick={handleDirectorySync}
             disabled={isSyncing}
-            style={{ 
-              fontSize: '0.78rem', fontWeight: 800, color: '#fff', background: 'linear-gradient(135deg, #7c3aed, #4f46e5)', 
+            style={{
+              fontSize: '0.78rem', fontWeight: 800, color: '#fff', background: 'linear-gradient(135deg, #7c3aed, #4f46e5)',
               border: 'none', padding: '0.5rem 1.25rem', borderRadius: 8, cursor: isSyncing ? 'not-allowed' : 'pointer',
               boxShadow: '0 4px 12px rgba(124, 58, 237, 0.2)', transition: 'all 0.15s'
             }}
@@ -331,16 +331,16 @@ export default function IdentityPage() {
 
       {/* ── ZERO TRUST STATS HUD ── */}
       <div className="grid-4" style={{ marginBottom: '1.25rem' }}>
-        
+
         {/* Aggregate Zero Trust Progress Dial */}
         <div className="stat-card" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '1.25rem' }}>
           <div className="stat-card-accent" style={{ background: '#7c3aed' }} />
           <div style={{ position: 'relative', width: 90, height: 90, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <svg width="90" height="90" viewBox="0 0 90 90" style={{ transform: 'rotate(-90deg)' }}>
               <circle cx="45" cy="45" r="38" stroke="#f1f5f9" strokeWidth="8" fill="transparent" />
-              <circle 
-                cx="45" cy="45" r="38" 
-                stroke="#7c3aed" strokeWidth="8" fill="transparent" 
+              <circle
+                cx="45" cy="45" r="38"
+                stroke="#7c3aed" strokeWidth="8" fill="transparent"
                 strokeDasharray={`${2 * Math.PI * 38}`}
                 strokeDashoffset={`${2 * Math.PI * 38 * (1 - overallScore / 100)}`}
                 style={{ transition: 'stroke-dashoffset 0.5s ease' }}
@@ -395,7 +395,7 @@ export default function IdentityPage() {
 
       {/* ── ROW 2: SSO TRAVEL ANOMALIES & ROLE DRIFT AUDIT ── */}
       <div className="grid-2" style={{ marginBottom: '1.25rem' }}>
-        
+
         {/* SSO IDENTITY THREAT DETECTION (ITDR) WIDGET */}
         <div className="card" style={{ display: 'flex', flexDirection: 'column' }}>
           <div className="card-title">🚨 Active SSO Travel & Authentication Anomaly Alerts</div>
@@ -415,7 +415,7 @@ export default function IdentityPage() {
                   const isRevoked = !!mitigatedAnomalies[anom.id];
                   if (isRevoked) return null;
                   return (
-                    <div 
+                    <div
                       key={anom.id}
                       style={{
                         padding: '0.75rem 1rem', background: '#fffafb', border: '1px solid #fca5a5', borderRadius: 12,
@@ -529,19 +529,19 @@ export default function IdentityPage() {
               💻 IAM Terminal — Live Session & Privilege Deprovisioner
             </span>
           </div>
-          <button 
+          <button
             onClick={() => setTerminalLogs([])}
-            style={{ 
-              fontSize: '0.65rem', fontWeight: 800, background: '#1e293b', border: '1px solid #334155', 
-              color: '#94a3b8', padding: '2px 8px', borderRadius: 4, cursor: 'pointer' 
+            style={{
+              fontSize: '0.65rem', fontWeight: 800, background: '#1e293b', border: '1px solid #334155',
+              color: '#94a3b8', padding: '2px 8px', borderRadius: 4, cursor: 'pointer'
             }}
           >
             Clear Console
           </button>
         </div>
-        
-        <div style={{ 
-          height: '140px', overflowY: 'auto', background: '#020617', padding: '1rem', borderRadius: 10, 
+
+        <div style={{
+          height: '140px', overflowY: 'auto', background: '#020617', padding: '1rem', borderRadius: 10,
           fontFamily: 'monospace', fontSize: '0.72rem', color: '#38bdf8', border: '1px solid #1e293b',
           lineHeight: '1.4'
         }}>

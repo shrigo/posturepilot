@@ -7,6 +7,7 @@ import MythosPromo from "@/components/MythosPromo";
 import HeroTypewriterBadge from "@/components/HeroTypewriterBadge";
 import { useState, useEffect } from "react";
 import { useClient } from "@/context/ClientContext";
+import { frameworkScores } from "@/data/mockData";
 import { useSession, signOut, signIn } from "next-auth/react";
 
 const TABS = ["Configure","Monitor","Secure","Report"];
@@ -15,15 +16,15 @@ const BOARDS = [
   {id:"posture",icon:"🛡️",label:"Cyber Posture",val:"74",unit:"Risk Score",c:"#4f46e5"},
   {id:"cloud",icon:"☁️",label:"Cloud Security",val:"12",unit:"Open Issues",c:"#7c3aed"},
   {id:"network",icon:"🌐",label:"Network Security",val:"847",unit:"Events",c:"#0891b2"},
-  {id:"infosec",icon:"📋",label:"Info Security",val:"SOC2",unit:"Compliant",c:"#059669"},
-  {id:"kpi",icon:"📊",label:"Security KPIs",val:"91%",unit:"SLA",c:"#d97706"},
-  {id:"appsec",icon:"🔐",label:"App Security",val:"23",unit:"Critical",c:"#dc2626"},
+  {id:"infosec",icon:"📋",label:"Info Security",val:"78%",unit:"SOC 2",c:"#059669"},
+  {id:"kpi",icon:"📊",label:"Security KPIs",val:"84%",unit:"Patch SLA",c:"#d97706"},
+  {id:"appsec",icon:"🔐",label:"App Security",val:"14",unit:"Critical",c:"#dc2626"},
   {id:"traffic",icon:"🎛️",label:"Traffic Monitor",val:"12.4 Gbps",unit:"Peak Rate",c:"#0891b2"},
   {id:"server",icon:"🖥️",label:"Server Health",val:"98%",unit:"Uptime",c:"#7c3aed"},
   {id:"ai-risk",icon:"🤖",label:"AI Risk",val:"3",unit:"Shadow AI",c:"#ea580c",isNew:true},
   {id:"secure",icon:"📡",label:"Risk Radar",val:"99.6%",unit:"Noise Cut",c:"#16a34a",isNew:true},
-  {id:"identity",icon:"🔑",label:"Identity PreCheck",val:"98%",unit:"MFA Active",c:"#a855f7",isNew:true},
-  {id:"dispatch",icon:"📨",label:"Dispatch Center",val:"4",unit:"Open SOAR",c:"#0f766e",isNew:true},
+  {id:"identity",icon:"🔑",label:"Identity & Access",val:"98%",unit:"MFA Active",c:"#a855f7",isNew:true},
+  {id:"dispatch",icon:"🚨",label:"Dispatch Center",val:"4",unit:"Open SOAR",c:"#0f766e",isNew:true},
 ];
 const PLANS = [
   {name:"Starter",price:"149",c:"#4f46e5",features:["1 user","CSV upload","500 findings","All 13 dashboards & CISO Cockpit"],cta:"Start Free Trial"},
@@ -110,6 +111,7 @@ export default function Page() {
   const [reportCompileLogs, setReportCompileLogs] = useState<string[]>([]);
   const [reportCompileFinished, setReportCompileFinished] = useState<boolean>(false);
   const [showReportLockModal, setShowReportLockModal] = useState<boolean>(false);
+  const briefLabel = new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 
   // Dynamic Report Card Content Helper
   const getReportContent = () => {
@@ -132,7 +134,7 @@ export default function Page() {
               <div>
                 <div style={{ fontSize: "0.6rem", fontWeight: 700, color: "#475569", marginBottom: 4 }}>📊 Subsidiary Posture Ratings</div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                  {[{ n: "Wells Fargo", v: 76, c: "#dc2626" }, { n: "Toyota", v: 85, c: "#ea580c" }, { n: "United Rentals", v: 91, c: "#10b981" }, { n: "Cisco BU", v: 96, c: "#06b6d4" }].map(b => (
+                  {[{ n: "Wells Fargo", v: 76, c: "#dc2626" }, { n: "Toyota", v: 85, c: "#ea580c" }, { n: "United Rentals", v: 91, c: "#10b981" }, { n: "Cisco", v: 96, c: "#06b6d4" }].map(b => (
                     <div key={b.n} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <span style={{ fontSize: '0.55rem', color: '#64748b', width: 64, flexShrink: 0 }}>{b.n}</span>
                       <div style={{ flex: 1, height: 6, background: '#f1f5f9', borderRadius: 99 }}>
@@ -161,14 +163,14 @@ export default function Page() {
           scoreTrend: "↓ 12 patched today",
           kpiColor: "#0891b2",
           kpis: [
-            { l: "Critical CVSS", v: "23", c: "#f87171", sub: "8 CISA KEV" },
+            { l: "Critical CVSS", v: "14", c: "#f87171", sub: "8 CISA KEV" },
             { l: "High Severity", v: "67", c: "#fb923c", sub: "14 SLA breach" },
             { l: "Medium/Low", v: "244", c: "#a78bfa", sub: "auto-triaged" }
           ],
           body: (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
               <div style={{ fontSize: "0.6rem", fontWeight: 700, color: "#475569", marginBottom: 2 }}>🚨 Ingested Threat Vectors</div>
-              {[{ c: "CVE-2024-3400", s: "Critical", score: "10.0", t: "PaloAlto RCE" }, { c: "CVE-2024-21762", s: "Critical", score: "9.8", t: "Fortinet SSL VPN" }, { c: "CVE-2023-44487", s: "High", score: "7.5", t: "HTTP/2 Rapid Reset" }].map(v => (
+              {[{ c: "CVE-2026-3400", s: "Critical", score: "10.0", t: "PaloAlto RCE" }, { c: "CVE-2026-21762", s: "Critical", score: "9.8", t: "Fortinet SSL VPN" }, { c: "CVE-2026-44487", s: "High", score: "7.5", t: "HTTP/2 Rapid Reset" }].map(v => (
                 <div key={v.c} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.3rem 0.5rem', background: '#f8fafc', borderRadius: 6, border: '1px solid #e2e8f0' }}>
                   <div>
                     <span style={{ fontSize: '0.58rem', fontFamily: 'monospace', fontWeight: 800, color: '#0f172a' }}>{v.c}</span>
@@ -198,7 +200,7 @@ export default function Page() {
           body: (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
               <div style={{ fontSize: "0.6rem", fontWeight: 700, color: "#475569", marginBottom: 2 }}>⚠️ Overdue Resolution Queues</div>
-              {[{ cve: "CVE-2024-3400", owner: "Sarah Connor", days: "8d overdue" }, { cve: "CVE-2026-9800", owner: "Devon Vance", days: "10d overdue" }, { cve: "CVE-2026-1124", owner: "Marcus Brody", days: "12d overdue" }].map(t => (
+              {[{ cve: "CVE-2026-3400", owner: "Sarah Connor", days: "8d overdue" }, { cve: "CVE-2026-9800", owner: "Devon Vance", days: "10d overdue" }, { cve: "CVE-2026-1124", owner: "Marcus Brody", days: "12d overdue" }].map(t => (
                 <div key={t.cve} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.35rem 0.5rem', background: '#fff1f2', borderRadius: 6, border: '1px solid #fecaca' }}>
                   <span style={{ fontSize: '0.58rem', fontFamily: 'monospace', fontWeight: 800, color: '#9f1239' }}>{t.cve}</span>
                   <span style={{ fontSize: '0.52rem', color: '#be123c', fontWeight: 600 }}>{t.owner}</span>
@@ -211,26 +213,24 @@ export default function Page() {
       case "Compliance":
         return {
           title: "GRC Control Compliance Map",
-          score: "92%",
+          score: "71%",
           subtitle: "Regulatory Framework Coverages",
           scoreLabel: "Aggregate Coverage",
-          scoreTrend: "🛡️ Audit Readiness Target Met",
+          scoreTrend: "🛡️ Same scores as the command center",
           kpiColor: "#16a34a",
-          kpis: [
-            { l: "SOC2", v: "87%", c: "#34d399", sub: "target 85%" },
-            { l: "ISO 27001", v: "79%", c: "#60a5fa", sub: "target 80%" },
-            { l: "NIST CSF", v: "92%", c: "#fb923c", sub: "target 90%" }
-          ],
+          kpis: frameworkScores.slice(0, 3).map(f => ({
+            l: f.short, v: `${f.progress}%`, c: f.color, sub: f.status
+          })),
           body: (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
               <div style={{ fontSize: "0.6rem", fontWeight: 700, color: "#475569", marginBottom: 2 }}>⚖️ Framework Conformances</div>
-              {[{ f: "SOC2 Type II", v: 87, c: "#10b981" }, { f: "ISO 27001:2022", v: 79, c: "#3b82f6" }, { f: "NIST CSF v2.0", v: 92, c: "#ea580c" }, { f: "PCI-DSS v4.0", v: 68, c: "#ef4444" }, { f: "HIPAA Security", v: 74, c: "#a855f7" }].map(fw => (
-                <div key={fw.f} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <span style={{ fontSize: '0.54rem', color: '#64748b', width: 80, flexShrink: 0 }}>{fw.f}</span>
+              {frameworkScores.map(fw => (
+                <div key={fw.id} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <span style={{ fontSize: '0.54rem', color: '#64748b', width: 80, flexShrink: 0 }}>{fw.short}</span>
                   <div style={{ flex: 1, height: 5, background: '#f1f5f9', borderRadius: 99 }}>
-                    <div style={{ height: '100%', width: `${fw.v}%`, background: fw.c, borderRadius: 99 }} />
+                    <div style={{ height: '100%', width: `${fw.progress}%`, background: fw.color, borderRadius: 99 }} />
                   </div>
-                  <span style={{ fontSize: '0.54rem', fontWeight: 700, color: fw.c, width: 24, textAlign: 'right' }}>{fw.v}%</span>
+                  <span style={{ fontSize: '0.54rem', fontWeight: 700, color: fw.color, width: 24, textAlign: 'right' }}>{fw.progress}%</span>
                 </div>
               ))}
             </div>
@@ -241,13 +241,13 @@ export default function Page() {
         return {
           title: "Executive Security Brief",
           score: "74",
-          subtitle: "May 2026 · Consolidated CISO View",
+          subtitle: `${briefLabel} · Consolidated CISO View`,
           scoreLabel: "Risk Score /100",
           scoreTrend: "▲ +4 from last month",
           kpiColor: "#7c3aed",
           kpis: [
-            { l: "Critical", v: "23", c: "#f87171", sub: "↓5 this week" },
-            { l: "SLA Compliance", v: "91%", c: "#34d399", sub: "↑3% MoM" },
+            { l: "Critical", v: "14", c: "#f87171", sub: "↓5 this week" },
+            { l: "Patch SLA", v: "84%", c: "#34d399", sub: "136 past SLA" },
             { l: "Avg CVSS", v: "7.4", c: "#fb923c", sub: "stable" }
           ],
           body: (
@@ -265,7 +265,7 @@ export default function Page() {
               </div>
               <div style={{ background: "#f8fafc", borderRadius: 8, padding: "0.5rem 0.625rem", border: "1px solid #e2e8f0" }}>
                 <div style={{ fontSize: "0.58rem", fontWeight: 700, color: "#475569", marginBottom: "0.35rem" }}>🏢 Subsidiary BU Risk Ledger Matrix</div>
-                {[{ n: "Wells Fargo", s: "76", c: "#dc2626" }, { n: "Toyota", s: "85", c: "#ea580c" }, { n: "United Rentals", s: "91", c: "#10b981" }].map(r => (
+                {[{ n: "Wells Fargo", s: "76", c: "#dc2626" }, { n: "Toyota", s: "85", c: "#ea580c" }, { n: "United Rentals", s: "91", c: "#10b981" }, { n: "Cisco", s: "96", c: "#06b6d4" }].map(r => (
                   <div key={r.n} style={{ display: "flex", justifyContent: "space-between", fontSize: "0.58rem", padding: "2px 0", borderBottom: "1px solid #f1f5f9" }}>
                     <span style={{ color: "#64748b" }}>{r.n}</span>
                     <span style={{ fontWeight: 700, color: r.c }}>{r.s}/100</span>
@@ -1323,8 +1323,8 @@ export default function Page() {
                     <div style={{display:"grid",gridTemplateColumns:"repeat(2,1fr)",gap:"0.875rem"}}>
                       {[
                         {label:"Risk Score",val:"74",unit:"/100",c:"#7c3aed",trend:"↑2",tColor:"#dc2626"},
-                        {label:"Open Criticals",val:"23",unit:"CVEs",c:"#dc2626",trend:"↓5",tColor:"#16a34a"},
-                        {label:"SLA Compliance",val:"91%",unit:"on-track",c:"#16a34a",trend:"↑3%",tColor:"#16a34a"},
+                        {label:"Open Criticals",val:"14",unit:"CVEs",c:"#dc2626",trend:"↓5",tColor:"#16a34a"},
+                        {label:"Patch SLA",val:"84%",unit:"on-track",c:"#16a34a",trend:"136 past SLA",tColor:"#16a34a"},
                         {label:"Avg CVSS",val:"7.4",unit:"score",c:"#ea580c",trend:"stable",tColor:"#64748b"},
                       ].map(s=>(
                         <div key={s.label} style={{background:"#ffffff",border:"1px solid #e2e8f0",borderRadius:12,padding:"0.875rem",borderTop:`3px solid ${s.c}`,boxShadow:"0 1px 3px rgba(0,0,0,0.02)"}}>
@@ -1397,9 +1397,9 @@ export default function Page() {
                       <div style={{fontSize:"0.72rem",fontWeight:800,color:"#0f172a",marginBottom:"0.75rem"}}>📋 Regulatory Compliance Registry</div>
                       <div style={{display:"flex",flexDirection:"column",gap:"0.75rem",flex:1,justifyContent:"center"}}>
                         {[
-                          {title:"SOC2 Type II",cov:"87%",c:"#7c3aed",checks:[{l:"IAM Rules",v:true},{l:"MFA Enforce",v:true}]},
-                          {title:"ISO 27001",cov:"79%",c:"#4f46e5",checks:[{l:"Risk Pass",v:true},{l:"Audit Log",v:false}]},
-                          {title:"NIST CSF",cov:"92%",c:"#059669",checks:[{l:"Triage Pass",v:true},{l:"Fleet Patch",v:true}]},
+                          {title:"SOC 2 Type II",cov:"78%",c:"#10b981",checks:[{l:"IAM Rules",v:true},{l:"MFA Enforce",v:true}]},
+                          {title:"ISO 27001",cov:"62%",c:"#3b82f6",checks:[{l:"Risk Pass",v:true},{l:"Audit Log",v:false}]},
+                          {title:"NIST CSF",cov:"81%",c:"#ea580c",checks:[{l:"Triage Pass",v:true},{l:"Fleet Patch",v:true}]},
                         ].map((fw,i)=>(
                           <div key={i} style={{background:"#f8fafc",border:"1px solid #e2e8f0",borderRadius:8,padding:"0.65rem",borderTop:`3px solid ${fw.c}`}}>
                             <div style={{display:"flex",justifyContent:"space-between",fontSize:"0.6rem",fontWeight:800,marginBottom:3}}>
@@ -1521,7 +1521,7 @@ export default function Page() {
                       <div>
                         <div style={{fontSize:"0.72rem",fontWeight:800,color:"#0f172a",marginBottom:"0.5rem"}}>🔐 App Security Cockpit</div>
                         <div style={{display:"flex",alignItems:"center",gap:"0.75rem",background:"#fef2f2",padding:"0.65rem",borderRadius:8,border:"1px solid #fecaca",marginBottom:"0.75rem"}}>
-                          <div style={{fontSize:"1.5rem",fontWeight:900,color:"#dc2626"}}>23</div>
+                          <div style={{fontSize:"1.5rem",fontWeight:900,color:"#dc2626"}}>14</div>
                           <div style={{fontSize:"0.58rem",color:"#64748b"}}>
                             Critical Code Flaws Detected 
                             <div style={{color:"#16a34a",fontWeight:700,marginTop:2}}>22 Auto-Resolved</div>
@@ -1630,8 +1630,8 @@ export default function Page() {
                       </div>
                       <div style={{display:"flex",flexDirection:"column",gap:"0.5rem",flex:1,justifyContent:"center"}}>
                         {[
-                          {id:"PP-104",title:"Critical CVE-2024-3400 Inbound",owner:"Sarah Connor",sla:"3.2h",c:"#dc2626"},
-                          {id:"PP-102",title:"High CVE-2024-21762 Bypass",owner:"Devon Vance",sla:"2.4d",c:"#ea580c"},
+                          {id:"PP-104",title:"Critical CVE-2026-3400 Inbound",owner:"Sarah Connor",sla:"3.2h",c:"#dc2626"},
+                          {id:"PP-102",title:"High CVE-2026-21762 Bypass",owner:"Devon Vance",sla:"2.4d",c:"#ea580c"},
                           {id:"PP-101",title:"MFA brute-force alert user",owner:"IAM Bot",sla:"4m",c:"#2563eb"},
                         ].map((t)=>(
                           <div key={t.id} style={{background:"#f8fafc",border:"1px solid #e2e8f0",borderRadius:8,padding:"0.5rem",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
@@ -1689,7 +1689,7 @@ export default function Page() {
                         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
                           <div style={{fontSize:"0.55rem",color:"#64748b"}}>
                             <div>Critical focus lists</div>
-                            <div style={{color:"#dc2626",fontWeight:700,marginTop:1}}>CVE-2024-3400</div>
+                            <div style={{color:"#dc2626",fontWeight:700,marginTop:1}}>CVE-2026-3400</div>
                           </div>
                           <div style={{background:"#f0fdf4",border:"1px solid #bbf7d0",borderRadius:8,padding:"0.4rem 0.6rem",textAlign:"center"}}>
                             <div style={{fontSize:"1.1rem",fontWeight:900,color:"#16a34a",lineHeight:1}}>99.6%</div>
@@ -2107,7 +2107,7 @@ export default function Page() {
 
                     {/* PDF Footer / Locked CTA */}
                     <div style={{ background: "#f8fafc", borderTop: "1px solid #e2e8f0", padding: "0.6rem 1rem", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                      <span style={{ fontSize: "0.52rem", color: "#94a3b8" }}>Generated: May 2026</span>
+                      <span style={{ fontSize: "0.52rem", color: "#94a3b8" }}>Generated: {briefLabel}</span>
                       {reportCompileFinished ? (
                         <button
                           onClick={() => setShowReportLockModal(true)}

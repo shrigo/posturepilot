@@ -67,6 +67,38 @@ const regionsData = [
 
 export default function TrafficPage() {
   const { currentClient } = useClient();
+  const [spikes, setSpikes] = useState(() => trafficData.trafficSpikes.map(s => ({ ...s })));
+  const [socNote, setSocNote] = useState('');
+
+  const dispatchSpike = (index: number) => {
+    const spike = spikes[index];
+    if (!spike || spike.resolved) return;
+    const ticketId = `JIRA-SEC-${Math.floor(Math.random() * 8000 + 2000)}`;
+    const ticket = {
+      id: ticketId,
+      cveId: 'CVE-2026-44487',
+      title: `${spike.type} · ${spike.time}`,
+      asset: 'edge-ingress-fw01',
+      assignee: 'Devon Vance',
+      avatar: 'DV',
+      severity: 'High',
+      status: 'Open',
+      system: 'Jira',
+      createdAt: Date.now(),
+      slaLimitMs: 24 * 60 * 60 * 1000,
+    };
+    try {
+      const saved = localStorage.getItem('posturepilot_soar_tickets');
+      const tickets = saved ? JSON.parse(saved) : [];
+      tickets.unshift(ticket);
+      localStorage.setItem('posturepilot_soar_tickets', JSON.stringify(tickets));
+      const logs = JSON.parse(localStorage.getItem('posturepilot_soar_logs') || '[]');
+      logs.push(`[${new Date().toLocaleTimeString()} SOAR-DISPATCH] ${spike.type} sent to SOC as ${ticketId}.`);
+      localStorage.setItem('posturepilot_soar_logs', JSON.stringify(logs));
+    } catch { /* demo storage */ }
+    setSpikes(prev => prev.map((s, i) => i === index ? { ...s, resolved: true } : s));
+    setSocNote(`${spike.type} dispatched to SOC as ${ticketId}. Open Dispatch Center to see the ticket.`);
+  };
   const [live, setLive] = useState<LiveData | null>(null);
 
   // Simulator State Management
@@ -352,21 +384,36 @@ export default function TrafficPage() {
             <p style={{ fontSize: '0.74rem', color: '#64748b', marginBottom: '0.85rem' }}>
               Historical high-volume packet spikes captured by perimeter nodes.
             </p>
+            {socNote && (
+              <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#166534', background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: 8, padding: '0.45rem 0.7rem', marginBottom: '0.65rem' }}>
+                {socNote}
+              </div>
+            )}
             <div style={{ flex: 1, overflowY: 'auto' }}>
               <table className="data-table">
                 <thead><tr><th>Time</th><th>Magnitude</th><th>Type</th><th>Gateway Action</th></tr></thead>
                 <tbody>
-                  {trafficData.trafficSpikes.map((s, i) => {
+                  {spikes.map((s, i) => {
                     const isThreatSpike = s.type.includes('DDoS') || s.type.includes('Sweep');
+                    const needsDispatch = !s.resolved && s.type.includes('Exfil');
                     return (
                       <tr key={i}>
                         <td style={{ fontSize:'0.75rem', color:'#64748b' }}>{s.time}</td>
                         <td style={{ fontWeight:700, color: isThreatSpike ? '#dc2626' : '#d97706' }}>{s.magnitude}</td>
                         <td style={{ fontSize:'0.78rem', fontWeight:600 }}>{s.type}</td>
                         <td>
-                          <span style={{ fontSize: '0.68rem', fontWeight: 800, color: s.resolved ? '#15803d' : '#dc2626', background: s.resolved ? '#dcfce7' : '#fef2f2', border: s.resolved ? '1px solid #bbf7d0' : '1px solid #fecaca', padding: '2px 8px', borderRadius: 20 }}>
-                            {s.resolved ? '✓ Shaper Nominal' : 'Over Limit'}
-                          </span>
+                          {needsDispatch ? (
+                            <button
+                              onClick={() => dispatchSpike(i)}
+                              style={{ fontSize: '0.68rem', fontWeight: 800, color: '#fff', background: '#b91c1c', border: 'none', padding: '4px 8px', borderRadius: 20, cursor: 'pointer' }}
+                            >
+                              Dispatch to SOC
+                            </button>
+                          ) : (
+                            <span style={{ fontSize: '0.68rem', fontWeight: 800, color: s.resolved ? '#15803d' : '#dc2626', background: s.resolved ? '#dcfce7' : '#fef2f2', border: s.resolved ? '1px solid #bbf7d0' : '1px solid #fecaca', padding: '2px 8px', borderRadius: 20 }}>
+                              {s.resolved ? '✓ Shaper Nominal' : 'Over Limit'}
+                            </span>
+                          )}
                         </td>
                       </tr>
                     );

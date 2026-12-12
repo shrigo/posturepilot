@@ -41,17 +41,60 @@ interface TriageFinding {
   status: 'Open' | 'Dispatched' | 'Patched' | 'Suppressed';
 }
 
+function remediationGuide(finding: TriageFinding): string[] {
+  const title = finding.title.toLowerCase();
+  const asset = finding.asset;
+  if (title.includes('palo') || title.includes('pan-os') || title.includes('globalprotect')) {
+    return [
+      `Take ${asset} off untrusted ingress for the change window.`,
+      'Upgrade PAN-OS to the vendor fixed release and confirm the running version.',
+      'Rotate GlobalProtect certificates and review admin sessions opened since the advisory.',
+      `Re-scan ${asset} and close the finding only after the version check passes.`,
+    ];
+  }
+  if (title.includes('openssh')) {
+    return [
+      `Limit SSH on ${asset} to the management network.`,
+      'Upgrade OpenSSH to the fixed package for this host OS.',
+      'Invalidate existing sessions and rotate any keys used on that host.',
+      'Confirm the new version in the next scan before closing the ticket.',
+    ];
+  }
+  if (title.includes('forti') || title.includes('ssl-vpn') || title.includes('ivanti')) {
+    return [
+      `Disable internet exposure on ${asset} until the vendor patch is installed.`,
+      'Apply the vendor advisory build and reboot into the fixed image.',
+      'Reset VPN and admin credentials that authenticated during the exposure window.',
+      'Confirm the gateway banner matches the fixed release.',
+    ];
+  }
+  if (title.includes('s3') || title.includes('bucket')) {
+    return [
+      `Block public access on ${asset} and remove the open ACL.`,
+      'Turn on default encryption and restrict the bucket policy to the application role.',
+      'Review access logs for unexpected reads.',
+      'Re-run the cloud scan and keep the finding open until public access is gone.',
+    ];
+  }
+  return [
+    `Identify the owner of ${asset} and the maintenance window.`,
+    `Install the vendor fix for ${finding.cve} and record the new version.`,
+    'Remove any temporary exposure that was left in place as a workaround.',
+    'Rescan the asset and attach the clean result to the ticket.',
+  ];
+}
+
 const INITIAL_TRIAGE_FINDINGS: TriageFinding[] = [
   { id: 'tf-01', cve: 'CVE-2026-3400', title: 'Palo Alto PAN-OS Command Injection in GlobalProtect', severity: 'Critical', cvss: 9.8, epss: 0.91, isKev: true, asset: 'edge-ingress-fw01', tier: 'Tier-1 Prod', status: 'Open' },
   { id: 'tf-02', cve: 'CVE-2026-9800', title: 'OpenSSH Race Condition root shell execution (regreSSHion)', severity: 'Critical', cvss: 9.0, epss: 0.88, isKev: true, asset: 'core-db-01.internal', tier: 'Tier-1 Prod', status: 'Open' },
   { id: 'tf-03', cve: 'CVE-2026-1124', title: 'AWS S3 bucket unauthenticated policy data leakage leakage', severity: 'Critical', cvss: 9.1, epss: 0.72, isKev: false, asset: 's3://customer-vault-backup', tier: 'Tier-1 Prod', status: 'Open' },
-  { id: 'tf-04', cve: 'CVE-2025-21762', title: 'Fortinet FortiOS SSL-VPN Remote Code Execution', severity: 'Critical', cvss: 9.8, epss: 0.93, isKev: true, asset: 'vpn-gateway-02', tier: 'Tier-1 Prod', status: 'Open' },
-  { id: 'tf-05', cve: 'CVE-2025-0282', title: 'Ivanti Connect Secure stack buffer overflow bypass', severity: 'Critical', cvss: 8.8, epss: 0.85, isKev: true, asset: 'connect-sec-01', tier: 'Tier-2 Core', status: 'Open' },
-  { id: 'tf-06', cve: 'CVE-2025-3401', title: 'Apache Tomcat RCE via crafted HTTP/2 stream headers', severity: 'High', cvss: 8.2, epss: 0.62, isKev: false, asset: 'tomcat-srv-web3', tier: 'Tier-2 Core', status: 'Open' },
-  { id: 'tf-07', cve: 'CVE-2025-8891', title: 'Linux Kernel netfilter privilege escalation exploit', severity: 'High', cvss: 7.8, epss: 0.18, isKev: false, asset: 'prod-k8s-node04', tier: 'Tier-1 Prod', status: 'Open' },
-  { id: 'tf-08', cve: 'CVE-2025-44487', title: 'HTTP/2 Rapid Reset DDoS protocol vulnerabilities', severity: 'High', cvss: 7.5, epss: 0.54, isKev: true, asset: 'edge-loadbalancer-01', tier: 'Tier-1 Prod', status: 'Open' },
-  { id: 'tf-09', cve: 'CVE-2025-1086', title: 'Local privilege escalation in nf_tables subsystems', severity: 'High', cvss: 7.8, epss: 0.12, isKev: false, asset: 'corp-auth-directory', tier: 'Tier-2 Core', status: 'Open' },
-  { id: 'tf-10', cve: 'CVE-2025-47221', title: 'PostgreSQL Server unauthenticated query injection', severity: 'Medium', cvss: 6.5, epss: 0.08, isKev: false, asset: 'dev-fleet-db01', tier: 'Dev/Test', status: 'Open' },
+  { id: 'tf-04', cve: 'CVE-2026-21762', title: 'Fortinet FortiOS SSL-VPN Remote Code Execution', severity: 'Critical', cvss: 9.8, epss: 0.93, isKev: true, asset: 'vpn-gateway-02', tier: 'Tier-1 Prod', status: 'Open' },
+  { id: 'tf-05', cve: 'CVE-2026-0282', title: 'Ivanti Connect Secure stack buffer overflow bypass', severity: 'Critical', cvss: 8.8, epss: 0.85, isKev: true, asset: 'connect-sec-01', tier: 'Tier-2 Core', status: 'Open' },
+  { id: 'tf-06', cve: 'CVE-2026-3401', title: 'Apache Tomcat RCE via crafted HTTP/2 stream headers', severity: 'High', cvss: 8.2, epss: 0.62, isKev: false, asset: 'tomcat-srv-web3', tier: 'Tier-2 Core', status: 'Open' },
+  { id: 'tf-07', cve: 'CVE-2026-8891', title: 'Linux Kernel netfilter privilege escalation exploit', severity: 'High', cvss: 7.8, epss: 0.18, isKev: false, asset: 'prod-k8s-node04', tier: 'Tier-1 Prod', status: 'Open' },
+  { id: 'tf-08', cve: 'CVE-2026-44487', title: 'HTTP/2 Rapid Reset DDoS protocol vulnerabilities', severity: 'High', cvss: 7.5, epss: 0.54, isKev: true, asset: 'edge-loadbalancer-01', tier: 'Tier-1 Prod', status: 'Open' },
+  { id: 'tf-09', cve: 'CVE-2026-1086', title: 'Local privilege escalation in nf_tables subsystems', severity: 'High', cvss: 7.8, epss: 0.12, isKev: false, asset: 'corp-auth-directory', tier: 'Tier-2 Core', status: 'Open' },
+  { id: 'tf-10', cve: 'CVE-2026-47221', title: 'PostgreSQL Server unauthenticated query injection', severity: 'Medium', cvss: 6.5, epss: 0.08, isKev: false, asset: 'dev-fleet-db01', tier: 'Dev/Test', status: 'Open' },
 ];
 
 export default function SecureTriagePage() {
@@ -66,6 +109,7 @@ export default function SecureTriagePage() {
   const [findings, setFindings] = useState<TriageFinding[]>(INITIAL_TRIAGE_FINDINGS);
   const [actionLog, setActionLog] = useState<string[]>([]);
   const [isPatching, setIsPatching] = useState<string | null>(null);
+  const [guideId, setGuideId] = useState<string | null>(null);
 
   // Fetch live findings data
   const [liveData, setLiveData] = useState<ModuleLiveData | null>(null);
@@ -626,6 +670,12 @@ export default function SecureTriagePage() {
                               Dispatch Jira
                             </button>
                             <button
+                              onClick={() => setGuideId(guideId === f.id ? null : f.id)}
+                              style={{ fontSize: '0.65rem', fontWeight: 800, background: '#7c3aed', color: '#fff', border: 'none', padding: '3px 7px', borderRadius: 4, cursor: 'pointer' }}
+                            >
+                              Co-Pilot
+                            </button>
+                            <button
                               onClick={() => handleHotPatch(f.id, f.cve, f.asset)}
                               disabled={isPatching !== null}
                               style={{ fontSize: '0.65rem', fontWeight: 800, background: '#16a34a', color: '#fff', border: 'none', padding: '3px 7px', borderRadius: 4, cursor: isPatching !== null ? 'not-allowed' : 'pointer' }}
@@ -661,6 +711,24 @@ export default function SecureTriagePage() {
           </table>
         </div>
       </div>
+
+      {guideId && findings.some(f => f.id === guideId) && (
+        <div className="card" style={{ marginBottom: '1rem', border: '1px solid #ddd6fe' }}>
+          {findings.filter(f => f.id === guideId).map(f => (
+            <div key={f.id}>
+              <div className="card-title">Remediation Co-Pilot · {f.cve}</div>
+              <p style={{ fontSize: '0.78rem', color: '#64748b', marginBottom: '0.75rem' }}>
+                {f.title} on {f.asset}. Steps are written for this asset. They cover the upgrade and the checks that confirm it, not exploit instructions.
+              </p>
+              <ol style={{ margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+                {remediationGuide(f).map(step => (
+                  <li key={step} style={{ fontSize: '0.82rem', color: '#0f172a', fontWeight: 600 }}>{step}</li>
+                ))}
+              </ol>
+            </div>
+          ))}
+        </div>
+      )}
 
       {/* Action Logs terminal */}
       <div className="card" style={{ background: '#0f172a', border: '1px solid #334155', borderRadius: 16, padding: '1rem 1.25rem' }}>

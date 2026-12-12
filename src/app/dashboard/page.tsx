@@ -10,7 +10,8 @@ import {
   kpiData, 
   appsecData, 
   serverData, 
-  aiRiskData 
+  aiRiskData,
+  frameworkScores
 } from '@/data/mockData';
 import { php2shellSummary } from '@/data/php2shell';
 import { 
@@ -311,7 +312,7 @@ export default function OverviewPage() {
     },
     { 
       href: '/dashboard/traffic', 
-      icon: '📡', 
+      icon: '🎛️', 
       label: 'Traffic Monitor', 
       color: '#0ea5e9', 
       stat: isUnderAttack ? '45 Gbps Storm' : '12.4 Gbps', 
@@ -342,7 +343,7 @@ export default function OverviewPage() {
     { 
       href: '/dashboard/identity', 
       icon: '🔑', 
-      label: 'Identity PreCheck', 
+      label: 'Identity & Access', 
       color: '#a855f7', 
       stat: isUnderAttack ? '30% ZT Score' : `${currentClient.key === 'UR' ? 87 : 64}% ZT Score`, 
       sub: `${currentClient.key === 'UR' ? 'Microsoft Entra ID' : 'Okta SSO Directory'}`, 
@@ -361,8 +362,8 @@ export default function OverviewPage() {
     },
     { 
       href: '/dashboard/secure', 
-      icon: '🎯', 
-      label: 'Vuln Triage', 
+      icon: '📡', 
+      label: 'Risk Radar', 
       color: '#be123c', 
       stat: isUnderAttack ? '47 actionable CVEs' : '8 actionable CVEs', 
       sub: isUnderAttack ? 'CVSS 9.8 · KEV active' : 'CVSS ≥7.0 · EPSS filtered', 
@@ -771,13 +772,10 @@ export default function OverviewPage() {
               </div>
               
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', flex: 1, justifyContent: 'center' }}>
-                {[
-                  { name: 'SOC 2 Type II Compliance', pct: isUnderAttack ? 35 : (activePostScore > 90 ? 98 : (currentClient.key === 'UR' ? 89 : 71)), color: '#10b981' },
-                  { name: 'ISO 27001:2022 Security Rule', pct: isUnderAttack ? 25 : (activePostScore > 90 ? 97 : (currentClient.key === 'UR' ? 85 : 64)), color: '#3b82f6' },
-                  { name: 'PCI-DSS v4.0 Credit Standards', pct: isUnderAttack ? 40 : (activePostScore > 90 ? 99 : (currentClient.key === 'UR' ? 95 : 78)), color: '#7c3aed' },
-                  { name: 'HIPAA Privacy Safeguards', pct: isUnderAttack ? 30 : (activePostScore > 90 ? 96 : (currentClient.key === 'UR' ? 88 : 68)), color: '#06b6d4' },
-                  { name: 'NIST Cyber Security Framework', pct: isUnderAttack ? 32 : (activePostScore > 90 ? 98 : (currentClient.key === 'UR' ? 90 : 70)), color: '#ea580c' }
-                ].map(f => (
+                {frameworkScores.map(f => {
+                  const pct = isUnderAttack ? Math.max(20, Math.round(f.progress * 0.45)) : f.progress;
+                  return { name: f.name, pct, color: f.color };
+                }).map(f => (
                   <div key={f.name}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.74rem', fontWeight: 700, color: '#475569', marginBottom: 3 }}>
                       <span>{f.name}</span>
@@ -794,7 +792,7 @@ export default function OverviewPage() {
             {/* Zero Trust Directory Indicators */}
             <div className="card" style={{ display: 'flex', flexDirection: 'column', padding: '1.25rem', background: '#fff', border: '1px solid #e2e8f0', borderRadius: 16 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #f1f5f9', paddingBottom: '0.5rem', marginBottom: '0.75rem' }}>
-                <span style={{ fontSize: '0.88rem', fontWeight: 800, color: '#0f172a' }}>🔑 Identity PreCheck (Zero Trust) Posture</span>
+                <span style={{ fontSize: '0.88rem', fontWeight: 800, color: '#0f172a' }}>🔑 Identity & Access (Zero Trust) Posture</span>
                 <span style={{ fontSize: '0.62rem', fontWeight: 800, background: '#f5f3ff', color: '#7c3aed', padding: '2px 6px', borderRadius: 10 }}>
                   {currentClient.key === 'UR' ? 'Microsoft Entra ID' : 'Okta SSO Directory'}
                 </span>

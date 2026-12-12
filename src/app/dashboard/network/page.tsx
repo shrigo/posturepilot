@@ -357,9 +357,9 @@ export default function NetworkPage() {
     setTracedRoutes({});
     setIsSniffing(false);
     setSnifferLogs([]);
-    
-    const activeGatewayName = isEnterpriseMode 
-      ? gatewayMeta[cloudProvider].enterprise 
+
+    const activeGatewayName = isEnterpriseMode
+      ? gatewayMeta[cloudProvider].enterprise
       : gatewayMeta[cloudProvider].reseller;
 
     setTerminalCommands([
@@ -393,7 +393,7 @@ export default function NetworkPage() {
     setCurrentTask(portId);
     setTerminalCommands(prev => [...prev, `[FIREWALL ACL] Modifying inbound security access control list rules...`]);
 
-    const firewallName = isEnterpriseMode 
+    const firewallName = isEnterpriseMode
       ? (cloudProvider === 'AWS' ? 'AWS Palo Alto API Tunnel' : cloudProvider === 'GCP' ? 'GCP Palo Alto Connector' : 'Palo Alto API Command Tunnel')
       : (cloudProvider === 'AWS' ? 'AWS NetShield Security Gateway' : cloudProvider === 'GCP' ? 'GCP NetShield Gateway' : 'GateGuard NGFW local terminal');
     const logsSequence = [
@@ -424,7 +424,7 @@ export default function NetworkPage() {
     setCurrentTask(threatId);
     setTerminalCommands(prev => [...prev, `[IPS CONTROLLERS] Deploying active prevention signatures for: ${alertName}...`]);
 
-    const ipsName = isEnterpriseMode 
+    const ipsName = isEnterpriseMode
       ? (cloudProvider === 'AWS' ? 'AWS GuardDuty IPS Engine' : cloudProvider === 'GCP' ? 'GCP Cloud Armor Intrusion Guard' : 'Cisco Secure IPS Prevention Engine')
       : (cloudProvider === 'AWS' ? 'AWS SnortEngine Signatures' : cloudProvider === 'GCP' ? 'GCP Snort Signature Blocker' : 'SnortEngine Signature Blocker');
     const logsSequence = [
@@ -483,8 +483,8 @@ export default function NetworkPage() {
     setCurrentTask(tunnelId);
     setTerminalCommands(prev => [...prev, `[VPN GATEWAY] Revoking access token credentials for user: ${userMail}...`]);
 
-    const firewallName = isEnterpriseMode 
-      ? (cloudProvider === 'AWS' ? 'AWS Palo Alto VPN Hub' : cloudProvider === 'GCP' ? 'GCP Palo Alto Gateway' : 'Palo Alto WAN Controller') 
+    const firewallName = isEnterpriseMode
+      ? (cloudProvider === 'AWS' ? 'AWS Palo Alto VPN Hub' : cloudProvider === 'GCP' ? 'GCP Palo Alto Gateway' : 'Palo Alto WAN Controller')
       : (cloudProvider === 'AWS' ? 'AWS NetShield IPsec Node' : cloudProvider === 'GCP' ? 'GCP NetShield Tunnel' : 'GateGuard NGFW VPN interface');
     const logsSequence = [
       `[VPN GATEWAY] Querying connected tunnels via ${firewallName}...`,
@@ -542,7 +542,7 @@ export default function NetworkPage() {
     setSnifferProgress(0);
     setSnifferLogs([
       `[PCAP SNIFFER] Initializing Wireshark/Snort live packet capture trace...`,
-      isEnterpriseMode 
+      isEnterpriseMode
         ? `[PCAP SNIFFER] Linking into ${cloudProvider === 'AWS' ? 'AWS VPC Traffic Mirroring TAP' : cloudProvider === 'GCP' ? 'GCP Packet Mirroring interface' : 'Palo Alto SPAN mirrored port'}...`
         : `[PCAP SNIFFER] Linking into ${cloudProvider === 'AWS' ? 'AWS VPC Core Snort TAP' : cloudProvider === 'GCP' ? 'GCP VPC Snort TAP' : 'SnortEngine packet sniffer virtual TAP'}...`
     ]);
@@ -620,7 +620,7 @@ export default function NetworkPage() {
 
   return (
     <div className="page-content animate-in" style={{ paddingBottom: '2.5rem' }}>
-      
+
       {/* ── STICKY NETWORK COMMAND LINK BANNER ── */}
       <div className="sticky-alert-banner">
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
@@ -639,7 +639,7 @@ export default function NetworkPage() {
             value={cloudProvider}
             onChange={(e) => setCloudProvider(e.target.value as 'AWS' | 'Azure' | 'GCP')}
             style={{
-              fontSize: '0.78rem', fontWeight: 800, color: '#7c3aed', background: 'rgba(255, 255, 255, 0.4)', 
+              fontSize: '0.78rem', fontWeight: 800, color: '#7c3aed', background: 'rgba(255, 255, 255, 0.4)',
               border: '1px solid #c084fc', padding: '0.5rem 1rem', borderRadius: 8, cursor: 'pointer',
               boxShadow: '0 2px 4px rgba(0,0,0,0.05)', outline: 'none'
             }}
@@ -651,7 +651,7 @@ export default function NetworkPage() {
           <button
             onClick={handleResetSandbox}
             style={{
-              fontSize: '0.78rem', fontWeight: 800, color: '#7c3aed', background: 'rgba(255, 255, 255, 0.4)', 
+              fontSize: '0.78rem', fontWeight: 800, color: '#7c3aed', background: 'rgba(255, 255, 255, 0.4)',
               border: '1px solid #c084fc', padding: '0.5rem 1rem', borderRadius: 8, cursor: 'pointer',
               boxShadow: '0 2px 4px rgba(0,0,0,0.05)', display: 'flex', alignItems: 'center', gap: '4px'
             }}
@@ -670,16 +670,16 @@ export default function NetworkPage() {
 
       {/* ── SECURITY NETWORKING STATISTICS HUD ── */}
       <div className="grid-4" style={{ marginBottom: '1.25rem' }}>
-        
+
         {/* Dynamic Firewall Gateway Blocking Progress Dial */}
         <div className="stat-card" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '1.25rem' }}>
           <div className="stat-card-accent" style={{ background: '#7c3aed' }} />
           <div style={{ position: 'relative', width: 90, height: 90, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <svg width="90" height="90" viewBox="0 0 90 90" style={{ transform: 'rotate(-90deg)' }}>
               <circle cx="45" cy="45" r="38" stroke="#f1f5f9" strokeWidth="8" fill="transparent" />
-              <circle 
-                cx="45" cy="45" r="38" 
-                stroke="#7c3aed" strokeWidth="8" fill="transparent" 
+              <circle
+                cx="45" cy="45" r="38"
+                stroke="#7c3aed" strokeWidth="8" fill="transparent"
                 strokeDasharray={`${2 * Math.PI * 38}`}
                 strokeDashoffset={`${2 * Math.PI * 38 * (1 - currentRate / 100)}`}
                 style={{ transition: 'stroke-dashoffset 0.5s ease' }}
@@ -734,7 +734,7 @@ export default function NetworkPage() {
 
       {/* ── ROW 1: FIREWALL ACL PORT SWEEPER & IDS INTRUSION prevenion WIDGETS ── */}
       <div className="grid-2" style={{ marginBottom: '1.25rem' }}>
-        
+
         {/* FIREWALL GATEWAY INGRESS ACCESS CONTROL LIST */}
         <div className="card" style={{ display: 'flex', flexDirection: 'column' }}>
           <div className="card-title">🛡️ Next-Generation Firewall (NGFW) Ingress Access Control</div>
@@ -810,7 +810,7 @@ export default function NetworkPage() {
                   const isMitigated = !!mitigatedThreats[threat.id];
                   if (isMitigated) return null;
                   return (
-                    <div 
+                    <div
                       key={threat.id}
                       style={{
                         padding: '0.75rem 1rem', background: '#fffafb', border: '1px solid #fca5a5', borderRadius: 12,
@@ -848,7 +848,7 @@ export default function NetworkPage() {
 
       {/* ── ROW 2: LIVE PACKET SNIFFER (WIRESHARK SIM) & SIEM CORRELATOR ── */}
       <div className="grid-2" style={{ marginBottom: '1.25rem' }}>
-        
+
         {/* WIRESHARK PACKET ANALYZER & SNIFFER TERMINAL */}
         <div className="card" style={{ display: 'flex', flexDirection: 'column', height: '380px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #f1f5f9', paddingBottom: '0.5rem', marginBottom: '0.75rem' }}>
@@ -869,8 +869,8 @@ export default function NetworkPage() {
             </button>
           </div>
 
-          <div style={{ 
-            flex: 1, background: '#020617', padding: '1rem', borderRadius: 12, 
+          <div style={{
+            flex: 1, background: '#020617', padding: '1rem', borderRadius: 12,
             fontFamily: 'monospace', fontSize: '0.71rem', color: '#38bdf8', border: '1px solid #1e293b',
             overflowY: 'auto', lineHeight: '1.4'
           }}>
@@ -906,7 +906,7 @@ export default function NetworkPage() {
             {siemCorrelationRules.map(rule => {
               const isCorrelated = !!correlatedSIEM[rule.id];
               return (
-                <div 
+                <div
                   key={rule.id}
                   style={{
                     padding: '0.65rem 0.85rem', background: isCorrelated ? '#f0fdf4' : '#f8fafc',
@@ -960,7 +960,7 @@ export default function NetworkPage() {
 
       {/* ── ROW 3: ORCHESTRATOR TERMINAL LOGS & HISTORICAL FIREWALL TRENDS ── */}
       <div className="grid-2" style={{ marginBottom: '1.25rem' }}>
-        
+
         {/* DYNAMIC ORCHESTRATOR SIEM LOGS TERMINAL */}
         <div className="card" style={{ background: '#0f172a', border: '1px solid #334155', borderRadius: 16, padding: '1.25rem 1.5rem', display: 'flex', flexDirection: 'column', height: '240px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
@@ -970,19 +970,19 @@ export default function NetworkPage() {
                 Gateway SIEM & Firewall Orchestration Terminal
               </span>
             </div>
-            <button 
+            <button
               onClick={() => setTerminalCommands([])}
-              style={{ 
-                fontSize: '0.65rem', fontWeight: 800, background: '#1e293b', border: '1px solid #334155', 
-                color: '#94a3b8', padding: '2px 8px', borderRadius: 4, cursor: 'pointer' 
+              style={{
+                fontSize: '0.65rem', fontWeight: 800, background: '#1e293b', border: '1px solid #334155',
+                color: '#94a3b8', padding: '2px 8px', borderRadius: 4, cursor: 'pointer'
               }}
             >
               Clear Console
             </button>
           </div>
-          
-          <div style={{ 
-            flex: 1, background: '#020617', padding: '1rem', borderRadius: 10, 
+
+          <div style={{
+            flex: 1, background: '#020617', padding: '1rem', borderRadius: 10,
             fontFamily: 'monospace', fontSize: '0.71rem', color: '#38bdf8', border: '1px solid #1e293b',
             overflowY: 'auto', lineHeight: '1.4'
           }}>
@@ -1008,8 +1008,8 @@ export default function NetworkPage() {
                 <XAxis dataKey="day" tick={{ fontSize: 10, fill: '#94a3b8' }} />
                 <YAxis tick={{ fontSize: 10, fill: '#94a3b8' }} />
                 <Tooltip contentStyle={{ fontSize: 11, borderRadius: 8 }} formatter={(v: any) => v.toLocaleString()} />
-                <Bar dataKey="blocked" name="Blocked Packets" fill="#dc2626" radius={[3,3,0,0]} />
-                <Bar dataKey="allowed" name="Allowed Packets" fill="#3b82f6" radius={[3,3,0,0]} />
+                <Bar dataKey="blocked" name="Blocked Packets" fill="#dc2626" radius={[3, 3, 0, 0]} />
+                <Bar dataKey="allowed" name="Allowed Packets" fill="#3b82f6" radius={[3, 3, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -1019,7 +1019,7 @@ export default function NetworkPage() {
 
       {/* ── ROW 4: VPN ACCESS TUNNELS & TOP BLOCKED ATTACKERS ── */}
       <div className="grid-2" style={{ marginBottom: '1.25rem' }}>
-        
+
         {/* VPN ACCESS TUNNEL MONITOR */}
         <div className="card" style={{ display: 'flex', flexDirection: 'column', height: '340px' }}>
           <div className="card-title">🔒 Virtual Private Network (VPN) Gateway Monitor</div>
@@ -1062,39 +1062,39 @@ export default function NetworkPage() {
                     { id: 'VPN-02', user: 'render-ops@disney.com', ip: '203.0.113.22', location: 'Orlando, US', status: 'Active IPsec' }
                   ]
                 })[currentClient.key] || [])
-                .map(session => {
-                  const isTerminated = !!terminatedTunnels[session.id];
-                  return (
-                    <tr key={session.id} style={{ background: isTerminated ? '#fef2f2' : 'transparent', transition: 'all 0.2s' }}>
-                      <td style={{ fontWeight: 700, color: '#0f172a' }}>
-                        {session.user}
-                        <span style={{ display: 'block', fontSize: '0.58rem', fontWeight: 600, color: '#64748b', marginTop: 1 }}>IP: {session.ip}</span>
-                      </td>
-                      <td>{session.location}</td>
-                      <td>
-                        <span className={`badge badge-${isTerminated ? 'critical' : 'low'}`}>
-                          {isTerminated ? 'Terminated' : session.status}
-                        </span>
-                      </td>
-                      <td>
-                        {isTerminated ? (
-                          <span style={{ color: '#dc2626', fontWeight: 800, fontSize: '0.72rem' }}>✗ Revoked</span>
-                        ) : (
-                          <button
-                            onClick={() => handleTerminateVPN(session.id, session.user, session.ip)}
-                            disabled={isOrchestrating}
-                            style={{
-                              fontSize: '0.68rem', fontWeight: 800, padding: '3px 8px', borderRadius: 6, cursor: isOrchestrating ? 'not-allowed' : 'pointer',
-                              border: 'none', background: '#dc2626', color: '#fff', boxShadow: '0 2px 6px rgba(220,38,38,0.1)'
-                            }}
-                          >
-                            Disconnect
-                          </button>
-                        )}
-                      </td>
-                    </tr>
-                  );
-                })}
+                  .map(session => {
+                    const isTerminated = !!terminatedTunnels[session.id];
+                    return (
+                      <tr key={session.id} style={{ background: isTerminated ? '#fef2f2' : 'transparent', transition: 'all 0.2s' }}>
+                        <td style={{ fontWeight: 700, color: '#0f172a' }}>
+                          {session.user}
+                          <span style={{ display: 'block', fontSize: '0.58rem', fontWeight: 600, color: '#64748b', marginTop: 1 }}>IP: {session.ip}</span>
+                        </td>
+                        <td>{session.location}</td>
+                        <td>
+                          <span className={`badge badge-${isTerminated ? 'critical' : 'low'}`}>
+                            {isTerminated ? 'Terminated' : session.status}
+                          </span>
+                        </td>
+                        <td>
+                          {isTerminated ? (
+                            <span style={{ color: '#dc2626', fontWeight: 800, fontSize: '0.72rem' }}>✗ Revoked</span>
+                          ) : (
+                            <button
+                              onClick={() => handleTerminateVPN(session.id, session.user, session.ip)}
+                              disabled={isOrchestrating}
+                              style={{
+                                fontSize: '0.68rem', fontWeight: 800, padding: '3px 8px', borderRadius: 6, cursor: isOrchestrating ? 'not-allowed' : 'pointer',
+                                border: 'none', background: '#dc2626', color: '#fff', boxShadow: '0 2px 6px rgba(220,38,38,0.1)'
+                              }}
+                            >
+                              Disconnect
+                            </button>
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })}
               </tbody>
             </table>
           </div>
@@ -1141,35 +1141,35 @@ export default function NetworkPage() {
                     { id: 'IP-02', ip: '45.143.201.89', location: 'Netherlands IP', count: '48,200 packets', type: 'Render Proxy sweeps' }
                   ]
                 })[currentClient.key] || [])
-                .map(source => {
-                  const isTraced = !!tracedRoutes[source.id];
-                  return (
-                    <tr key={source.id} style={{ background: isTraced ? '#f0fdf4' : 'transparent', transition: 'all 0.2s' }}>
-                      <td style={{ fontWeight: 700, color: '#0f172a' }}>
-                        {source.ip}
-                        <span style={{ display: 'block', fontSize: '0.58rem', fontWeight: 600, color: '#64748b', marginTop: 1 }}>Type: {source.type}</span>
-                      </td>
-                      <td>{source.location}</td>
-                      <td><strong>{source.count}</strong></td>
-                      <td>
-                        {isTraced ? (
-                          <span style={{ color: '#059669', fontWeight: 800, fontSize: '0.72rem' }}>✓ Route Traced</span>
-                        ) : (
-                          <button
-                            onClick={() => handleTraceRoute(source.id, source.ip, source.type)}
-                            disabled={isOrchestrating}
-                            style={{
-                              fontSize: '0.68rem', fontWeight: 800, padding: '3px 8px', borderRadius: 6, cursor: isOrchestrating ? 'not-allowed' : 'pointer',
-                              border: 'none', background: '#7c3aed', color: '#fff', boxShadow: '0 2px 6px rgba(124,58,237,0.1)'
-                            }}
-                          >
-                            Trace Route
-                          </button>
-                        )}
-                      </td>
-                    </tr>
-                  );
-                })}
+                  .map(source => {
+                    const isTraced = !!tracedRoutes[source.id];
+                    return (
+                      <tr key={source.id} style={{ background: isTraced ? '#f0fdf4' : 'transparent', transition: 'all 0.2s' }}>
+                        <td style={{ fontWeight: 700, color: '#0f172a' }}>
+                          {source.ip}
+                          <span style={{ display: 'block', fontSize: '0.58rem', fontWeight: 600, color: '#64748b', marginTop: 1 }}>Type: {source.type}</span>
+                        </td>
+                        <td>{source.location}</td>
+                        <td><strong>{source.count}</strong></td>
+                        <td>
+                          {isTraced ? (
+                            <span style={{ color: '#059669', fontWeight: 800, fontSize: '0.72rem' }}>✓ Route Traced</span>
+                          ) : (
+                            <button
+                              onClick={() => handleTraceRoute(source.id, source.ip, source.type)}
+                              disabled={isOrchestrating}
+                              style={{
+                                fontSize: '0.68rem', fontWeight: 800, padding: '3px 8px', borderRadius: 6, cursor: isOrchestrating ? 'not-allowed' : 'pointer',
+                                border: 'none', background: '#7c3aed', color: '#fff', boxShadow: '0 2px 6px rgba(124,58,237,0.1)'
+                              }}
+                            >
+                              Trace Route
+                            </button>
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })}
               </tbody>
             </table>
           </div>

@@ -65,7 +65,7 @@ const MCP_TOOLS: McpTool[] = [
         content: [
           {
             type: 'text',
-            text: 'Found 3 matching findings: CVE-2024-21762 (FortiOS SSL-VPN RCE, CVSS 9.8, EPSS 0.94), CVE-2024-3400 (PAN-OS GlobalProtect Command Injection, CVSS 10.0, EPSS 0.98), CVE-2023-46805 (Ivanti Connect Secure Auth Bypass, CVSS 8.2). All detected on primary perimeter interface.',
+            text: 'Found 3 matching findings: CVE-2026-21762 (FortiOS SSL-VPN RCE, CVSS 9.8, EPSS 0.94), CVE-2026-3400 (PAN-OS GlobalProtect Command Injection, CVSS 10.0, EPSS 0.98), CVE-2026-46805 (Ivanti Connect Secure Auth Bypass, CVSS 8.2). All detected on primary perimeter interface.',
           },
         ],
         isError: false,
@@ -170,10 +170,10 @@ const MCP_TOOLS: McpTool[] = [
         name: 'jira_create_ticket',
         arguments: {
           project_key: 'SEC',
-          summary: 'URGENT: Remediate CVE-2024-21762 on edge bastion 10.240.12.88',
+          summary: 'URGENT: Remediate CVE-2026-21762 on edge bastion 10.240.12.88',
           priority: 'Highest',
           sla_hours: 24,
-          cve_id: 'CVE-2024-21762',
+          cve_id: 'CVE-2026-21762',
           assignee_group: 'secops-tier3',
         },
       },

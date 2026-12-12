@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { useClient } from '@/context/ClientContext';
+import { frameworkScores } from '@/data/mockData';
 import ModuleCockpitCard, { ModuleCockpitConfig, ModuleLiveData } from '@/components/ModuleCockpitCard';
 
 const infosecCockpitConfig: ModuleCockpitConfig = {
@@ -414,8 +415,11 @@ export default function GRCPage() {
         {/* FRAMEWORK CONTROL CHECKLIST PANEL */}
         <div className="card" style={{ display: 'flex', flexDirection: 'column' }}>
           <div className="card-title">📋 Framework Compliance Controls Auditor</div>
-          <p style={{ fontSize: '0.74rem', color: '#64748b', marginBottom: '1rem' }}>
+          <p style={{ fontSize: '0.74rem', color: '#64748b', marginBottom: '0.45rem' }}>
             Click on any regulatory docket below to inspect operational security controls, and check boxes to audit compliance progress.
+          </p>
+          <p style={{ fontSize: '0.68rem', color: '#475569', marginBottom: '1rem', lineHeight: 1.45 }}>
+            Program scores used everywhere else: {frameworkScores.map(f => `${f.short} ${f.progress}%`).join(' · ')}. The percents on these buttons are this control sample only.
           </p>
 
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '1rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '0.75rem' }}>

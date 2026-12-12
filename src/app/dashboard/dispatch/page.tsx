@@ -100,7 +100,7 @@ const SEED_TICKETS: SoarTicket[] = [
   },
   {
     id: 'SNOW-INC-8341',
-    cveId: 'CVE-2025-21762',
+    cveId: 'CVE-2026-21762',
     title: 'Fortinet FortiOS SSL-VPN Remote Code Execution',
     asset: 'vpn-gateway-02',
     assignee: 'Marcus Brody',
@@ -131,6 +131,35 @@ export default function DispatchCenterPage() {
   const [logs, setLogs] = useState<string[]>([]);
   const [ticker, setTicker] = useState<number>(0);
   const [simulationState, setSimulationState] = useState<'idle' | 'running'>('idle');
+  const [playSteps, setPlaySteps] = useState<{ id: string; name: string; action: string; enabled: boolean }[]>([
+    { id: 'match', name: 'Match severity', action: 'Keep Critical and High', enabled: true },
+    { id: 'route', name: 'Route owner', action: 'Assign the network or cloud lead', enabled: true },
+    { id: 'ticket', name: 'Open ticket', action: 'Create Jira or ServiceNow', enabled: true },
+    { id: 'page', name: 'Notify SOC', action: 'Page on-call when the CVE is on the KEV list', enabled: true },
+  ]);
+  const [newStepName, setNewStepName] = useState('');
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('posturepilot_playbook');
+      if (saved) setPlaySteps(JSON.parse(saved));
+    } catch { /* keep defaults */ }
+  }, []);
+
+  useEffect(() => {
+    localStorage.setItem('posturepilot_playbook', JSON.stringify(playSteps));
+  }, [playSteps]);
+
+  const moveStep = (index: number, dir: -1 | 1) => {
+    setPlaySteps(prev => {
+      const next = [...prev];
+      const target = index + dir;
+      if (target < 0 || target >= next.length) return prev;
+      const [row] = next.splice(index, 1);
+      next.splice(target, 0, row);
+      return next;
+    });
+  };
   const terminalContainerRef = useRef<HTMLDivElement>(null);
   
   // Fetch live findings data
@@ -474,6 +503,53 @@ export default function DispatchCenterPage() {
             🔄 Reset Seed
           </button>
         </div>
+      </div>
+
+      <div className="card" style={{ marginBottom: '1.25rem' }}>
+        <div className="card-title">🧩 Playbook Builder</div>
+        <p style={{ fontSize: '0.74rem', color: '#64748b', marginBottom: '0.85rem' }}>
+          Turn steps on, reorder them, or add a step. Enabled steps run in order when an alert is ingested.
+        </p>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+          {playSteps.map((step, index) => (
+            <div key={step.id} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', padding: '0.55rem 0.7rem', border: '1px solid #e2e8f0', borderRadius: 10, background: step.enabled ? '#fff' : '#f8fafc' }}>
+              <span style={{ width: 22, height: 22, borderRadius: 99, background: '#ede9fe', color: '#6d28d9', fontSize: '0.68rem', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{index + 1}</span>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ fontSize: '0.78rem', fontWeight: 800, color: step.enabled ? '#0f172a' : '#94a3b8' }}>{step.name}</div>
+                <div style={{ fontSize: '0.68rem', color: '#64748b' }}>{step.action}</div>
+              </div>
+              <button type="button" onClick={() => moveStep(index, -1)} style={{ border: '1px solid #e2e8f0', background: '#fff', borderRadius: 6, padding: '2px 7px', cursor: 'pointer', fontWeight: 800 }}>↑</button>
+              <button type="button" onClick={() => moveStep(index, 1)} style={{ border: '1px solid #e2e8f0', background: '#fff', borderRadius: 6, padding: '2px 7px', cursor: 'pointer', fontWeight: 800 }}>↓</button>
+              <button
+                type="button"
+                onClick={() => setPlaySteps(prev => prev.map(s => s.id === step.id ? { ...s, enabled: !s.enabled } : s))}
+                style={{ border: 'none', borderRadius: 99, padding: '4px 10px', cursor: 'pointer', fontSize: '0.68rem', fontWeight: 800, background: step.enabled ? '#dcfce7' : '#f1f5f9', color: step.enabled ? '#166534' : '#64748b' }}
+              >
+                {step.enabled ? 'On' : 'Off'}
+              </button>
+            </div>
+          ))}
+        </div>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            const name = newStepName.trim();
+            if (!name) return;
+            setPlaySteps(prev => [...prev, { id: `step-${Date.now()}`, name, action: 'Custom step', enabled: true }]);
+            setNewStepName('');
+          }}
+          style={{ display: 'flex', gap: '0.5rem', marginTop: '0.75rem' }}
+        >
+          <input
+            value={newStepName}
+            onChange={(e) => setNewStepName(e.target.value)}
+            placeholder="Add a step, for example Notify the CISO"
+            style={{ flex: 1, border: '1px solid #e2e8f0', borderRadius: 8, padding: '0.45rem 0.7rem', fontSize: '0.78rem' }}
+          />
+          <button type="submit" style={{ background: '#6d28d9', color: '#fff', border: 'none', borderRadius: 8, padding: '0.45rem 0.8rem', fontWeight: 800, fontSize: '0.75rem', cursor: 'pointer' }}>
+            Add step
+          </button>
+        </form>
       </div>
 
       <div className="grid-4" style={{ marginBottom: '1.25rem' }}>

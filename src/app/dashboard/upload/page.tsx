@@ -1,5 +1,5 @@
 'use client';
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { useClient } from '@/context/ClientContext';
 
@@ -37,6 +37,48 @@ export default function UploadPage() {
   const [history, setHistory]       = useState<ScanHistory[]>([]);
   const [historyLoaded, setHistoryLoaded] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const [pulling, setPulling] = useState<'qualys' | 'tenable' | null>(null);
+  const [pullLog, setPullLog] = useState<string[]>([]);
+  const [lastPull, setLastPull] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('posturepilot_api_pulls');
+      if (saved) setLastPull(JSON.parse(saved));
+    } catch { /* ignore */ }
+  }, []);
+
+  const pullScanner = async (tool: 'qualys' | 'tenable') => {
+    if (pulling) return;
+    setPulling(tool);
+    setPullLog([]);
+    const label = tool === 'qualys' ? 'Qualys VMDR' : 'Tenable.io';
+    const lines = [
+      `Connecting to ${label} API`,
+      'Polling assets changed in the last 6 hours',
+      'Normalizing findings into the posture store',
+      'Routing Critical and High items to SOAR',
+    ];
+    for (const line of lines) {
+      await new Promise(resolve => setTimeout(resolve, 450));
+      setPullLog(prev => [...prev, line]);
+    }
+    const stamp = new Date().toLocaleString();
+    const next = { ...lastPull, [tool]: stamp };
+    setLastPull(next);
+    localStorage.setItem('posturepilot_api_pulls', JSON.stringify(next));
+    triggerSoarAutomatedTicketing(tool, tool === 'qualys' ? 48 : 31, { Critical: 2, High: 6 });
+    setPulling(null);
+  };
+
+  const nextPullLabel = (tool: 'qualys' | 'tenable') => {
+    const stamp = lastPull[tool];
+    if (!stamp) return 'Not pulled yet · schedule every 6 hours';
+    const at = new Date(stamp);
+    if (Number.isNaN(at.getTime())) return `Last pull ${stamp}`;
+    const next = new Date(at.getTime() + 6 * 60 * 60 * 1000);
+    return `Last pull ${stamp} · next ${next.toLocaleString()}`;
+  };
 
   const loadHistory = async () => {
     if (historyLoaded) return;
@@ -221,6 +263,37 @@ export default function UploadPage() {
   return (
     <>
       <div className="page-content animate-in">
+
+        <div className="card" style={{ marginBottom: '1rem' }}>
+          <div className="card-title">Live scanner pull</div>
+          <p style={{ fontSize: '0.78rem', color: '#64748b', marginBottom: '0.85rem' }}>
+            Pull Qualys or Tenable directly. Each pull refreshes findings and opens SOAR tickets for Critical and High results. The schedule is every 6 hours.
+          </p>
+          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+            {([
+              { id: 'qualys' as const, name: 'Qualys VMDR', color: '#2563eb' },
+              { id: 'tenable' as const, name: 'Tenable.io', color: '#ea580c' },
+            ]).map(src => (
+              <div key={src.id} style={{ flex: '1 1 240px', border: '1px solid #e2e8f0', borderRadius: 12, padding: '0.85rem 1rem' }}>
+                <div style={{ fontWeight: 800, color: '#0f172a', marginBottom: 4 }}>{src.name}</div>
+                <div style={{ fontSize: '0.7rem', color: '#64748b', marginBottom: '0.7rem' }}>{nextPullLabel(src.id)}</div>
+                <button
+                  type="button"
+                  onClick={() => pullScanner(src.id)}
+                  disabled={pulling !== null}
+                  style={{ background: src.color, color: '#fff', border: 'none', borderRadius: 8, padding: '0.4rem 0.75rem', fontWeight: 800, fontSize: '0.75rem', cursor: pulling ? 'wait' : 'pointer' }}
+                >
+                  {pulling === src.id ? 'Pulling…' : 'Pull now'}
+                </button>
+              </div>
+            ))}
+          </div>
+          {pullLog.length > 0 && (
+            <div style={{ marginTop: '0.85rem', background: '#0f172a', color: '#7dd3fc', borderRadius: 8, padding: '0.7rem 0.85rem', fontFamily: 'monospace', fontSize: '0.72rem', lineHeight: 1.5 }}>
+              {pullLog.map(line => <div key={line}>{line}</div>)}
+            </div>
+          )}
+        </div>
 
         {/* Supported formats */}
         <div style={{ display:'flex', gap:'0.75rem', marginBottom:'1rem', flexWrap:'wrap' }}>

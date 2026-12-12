@@ -473,7 +473,7 @@ export default function ModuleCockpitCard({ config, live, overrideScore }: Modul
               <rect x="18" y="162" width="224" height="24" rx="5" fill="rgba(239,68,68,0.07)" stroke="rgba(239,68,68,0.4)" strokeWidth="1"/>
               <circle cx="32" cy="174" r="4" fill="#ef4444" style={{ animation: "mcPulseRed 1.2s infinite" }}/>
               <text x="41" y="172" fill="#ef4444" fontSize="6.5" fontFamily="monospace" fontWeight="700">PIPELINE BLOCKED</text>
-              <text x="41" y="180" fill="#f87171" fontSize="5.5" fontFamily="monospace">CVE-2024-3094 — weaponised XZ lib detected in build #4821</text>
+              <text x="41" y="180" fill="#f87171" fontSize="5.5" fontFamily="monospace">CVE-2026-3094 — weaponised XZ lib detected in build #4821</text>
             </svg>
           )}
 

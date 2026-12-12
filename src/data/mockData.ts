@@ -27,11 +27,11 @@ export const postureData = {
     { month: 'May', score: 74 },
   ],
   threatIntelFeed: [
-    { id: 'TI-001', cve: 'CVE-2025-21762', title: 'Fortinet SSL-VPN Auth Bypass', cvss: 9.8, epss: 0.91, status: 'KEV Listed', severity: 'critical', published: '2026-05-10' },
-    { id: 'TI-002', cve: 'CVE-2025-0282',  title: 'Ivanti Connect Secure Stack Overflow', cvss: 9.0, epss: 0.88, status: 'KEV Listed', severity: 'critical', published: '2026-05-09' },
-    { id: 'TI-003', cve: 'CVE-2025-3400',  title: 'Palo Alto PAN-OS Command Injection', cvss: 8.2, epss: 0.62, status: 'Active Exploit', severity: 'high', published: '2026-05-08' },
-    { id: 'TI-004', cve: 'CVE-2025-1234',  title: 'Apache Tomcat RCE via HTTP/2', cvss: 7.5, epss: 0.34, status: 'PoC Available', severity: 'high', published: '2026-05-06' },
-    { id: 'TI-005', cve: 'CVE-2025-8891',  title: 'OpenSSH Race Condition (regreSSHion)', cvss: 7.0, epss: 0.18, status: 'Patch Available', severity: 'medium', published: '2026-05-04' },
+    { id: 'TI-001', cve: 'CVE-2026-21762', title: 'Fortinet SSL-VPN Auth Bypass', cvss: 9.8, epss: 0.91, status: 'KEV Listed', severity: 'critical', published: '2026-05-10' },
+    { id: 'TI-002', cve: 'CVE-2026-0282',  title: 'Ivanti Connect Secure Stack Overflow', cvss: 9.0, epss: 0.88, status: 'KEV Listed', severity: 'critical', published: '2026-05-09' },
+    { id: 'TI-003', cve: 'CVE-2026-3400',  title: 'Palo Alto PAN-OS Command Injection', cvss: 8.2, epss: 0.62, status: 'Active Exploit', severity: 'high', published: '2026-05-08' },
+    { id: 'TI-004', cve: 'CVE-2026-1234',  title: 'Apache Tomcat RCE via HTTP/2', cvss: 7.5, epss: 0.34, status: 'PoC Available', severity: 'high', published: '2026-05-06' },
+    { id: 'TI-005', cve: 'CVE-2026-8891',  title: 'OpenSSH Race Condition (regreSSHion)', cvss: 7.0, epss: 0.18, status: 'Patch Available', severity: 'medium', published: '2026-05-04' },
   ],
 };
 
@@ -108,16 +108,21 @@ export const networkData = {
   ],
 };
 
+// Canonical program scores. Landing, Command Center, and PDF export read this list.
+export const frameworkScores = [
+  { id: 'soc2', name: 'SOC 2 Type II', short: 'SOC 2', progress: 78, status: 'In Progress', owner: 'Security Team', dueDate: '2027-08-31', color: '#10b981' },
+  { id: 'iso27001', name: 'ISO 27001', short: 'ISO 27001', progress: 62, status: 'In Progress', owner: 'IT Security', dueDate: '2027-10-15', color: '#3b82f6' },
+  { id: 'nist', name: 'NIST CSF 2.0', short: 'NIST CSF', progress: 81, status: 'On Track', owner: 'CISO Office', dueDate: '2027-07-01', color: '#ea580c' },
+  { id: 'pci', name: 'PCI DSS 4.0', short: 'PCI-DSS', progress: 88, status: 'On Track', owner: 'Compliance', dueDate: '2027-06-30', color: '#7c3aed' },
+  { id: 'hipaa', name: 'HIPAA', short: 'HIPAA', progress: 45, status: 'At Risk', owner: 'Privacy Office', dueDate: '2027-09-01', color: '#06b6d4' },
+];
+
 // ── 4. Information Security / Compliance ──────────────────────────────────────
 export const infosecData = {
   overallCompliance: 73,
-  frameworks: [
-    { name: 'SOC 2 Type II', progress: 78, status: 'In Progress', owner: 'Security Team', dueDate: '2026-08-31' },
-    { name: 'ISO 27001',     progress: 62, status: 'In Progress', owner: 'IT Security', dueDate: '2026-10-15' },
-    { name: 'NIST CSF 2.0',  progress: 81, status: 'On Track',    owner: 'CISO Office', dueDate: '2026-07-01' },
-    { name: 'PCI DSS 4.0',   progress: 88, status: 'On Track',    owner: 'Compliance', dueDate: '2026-06-30' },
-    { name: 'HIPAA',         progress: 45, status: 'At Risk',     owner: 'Privacy Office', dueDate: '2026-09-01' },
-  ],
+  frameworks: frameworkScores.map(({ name, progress, status, owner, dueDate }) => ({
+    name, progress, status, owner, dueDate,
+  })),
   policyReview: [
     { policy: 'Access Control Policy',   owner: 'IT Security',  progress: 85, status: 'On Track',  lastReview: '2026-03-15' },
     { policy: 'Data Classification',     owner: 'Data Office',  progress: 65, status: 'At Risk',   lastReview: '2025-11-01' },
@@ -148,7 +153,7 @@ export const kpiData = {
   closureRate: 91,    // % of tickets closed (last 30 days)
   overallScore: 78,
   grade: 'B-',
-  patchBacklog: 234,  // vulns past SLA
+  patchBacklog: 136,  // 16% of 847 findings sit past the 84% patch SLA
   openTickets: 47,
   criticalOpenTickets: 8,
   monthlyKpis: [
@@ -158,6 +163,13 @@ export const kpiData = {
     { month: 'Mar', mtta: 31, mttr: 15.4, patchSla: 80, closureRate: 89 },
     { month: 'Apr', mtta: 29, mttr: 14.8, patchSla: 82, closureRate: 90 },
     { month: 'May', mtta: 28, mttr: 14.2, patchSla: 84, closureRate: 91 },
+    { month: 'Jun', mtta: 28, mttr: 14.0, patchSla: 84, closureRate: 91 },
+    { month: 'Jul', mtta: 27, mttr: 13.8, patchSla: 84, closureRate: 92 },
+    { month: 'Aug', mtta: 27, mttr: 13.6, patchSla: 84, closureRate: 92 },
+    { month: 'Sep', mtta: 26, mttr: 13.4, patchSla: 84, closureRate: 93 },
+    { month: 'Oct', mtta: 25, mttr: 13.2, patchSla: 84, closureRate: 93 },
+    { month: 'Nov', mtta: 25, mttr: 13.0, patchSla: 84, closureRate: 94 },
+    { month: 'Dec', mtta: 24, mttr: 12.8, patchSla: 84, closureRate: 94 },
   ],
   byTeam: [
     { team: 'Infrastructure',  assigned: 89, resolved: 78, slaCompliance: 87, avgMttr: 12.4 },
@@ -290,17 +302,25 @@ export const aiRiskData = {
   ],
 
   regulatoryCompliance: [
-    { framework: 'EU AI Act', coverage: 41, status: 'At Risk',     deadline: '2026-08-02' },
-    { framework: 'NIST AI RMF', coverage: 58, status: 'In Progress', deadline: '2026-12-31' },
-    { framework: 'ISO 42001',   coverage: 34, status: 'At Risk',     deadline: '2027-01-01' },
+    { framework: 'EU AI Act', coverage: 41, status: 'At Risk',     deadline: '2027-08-02' },
+    { framework: 'NIST AI RMF', coverage: 58, status: 'In Progress', deadline: '2027-06-30' },
+    { framework: 'ISO 42001',   coverage: 34, status: 'At Risk',     deadline: '2027-06-01' },
   ],
 
+  incidentNote: 'February dip: detection was paused for a vendor maintenance window. Counts resumed in March.',
   incidentsByMonth: [
-    { month: 'Dec', incidents: 2 },
+    { month: 'Dec ’25', incidents: 2 },
     { month: 'Jan', incidents: 3 },
     { month: 'Feb', incidents: 1 },
     { month: 'Mar', incidents: 4 },
     { month: 'Apr', incidents: 6 },
     { month: 'May', incidents: 8 },
+    { month: 'Jun', incidents: 7 },
+    { month: 'Jul', incidents: 9 },
+    { month: 'Aug', incidents: 8 },
+    { month: 'Sep', incidents: 10 },
+    { month: 'Oct', incidents: 9 },
+    { month: 'Nov', incidents: 11 },
+    { month: 'Dec ’26', incidents: 10 },
   ],
 };

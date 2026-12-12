@@ -1322,6 +1322,22 @@ export default function AiRiskContent() {
           </div>
         </div>
 
+        <div className="card" style={{ marginBottom: '1.25rem' }}>
+          <div className="card-title">📈 AI Incidents by Month</div>
+          <p style={{ fontSize: '0.8rem', color: '#64748b', marginBottom: '0.85rem' }}>
+            {aiRiskData.incidentNote}
+          </p>
+          <div style={{ display: 'flex', alignItems: 'flex-end', gap: 6, height: 120 }}>
+            {aiRiskData.incidentsByMonth.map(row => (
+              <div key={row.month} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, height: '100%', justifyContent: 'flex-end' }}>
+                <span style={{ fontSize: '0.62rem', fontWeight: 800, color: row.month === 'Feb' ? '#b45309' : '#0f172a' }}>{row.incidents}</span>
+                <div style={{ width: '100%', height: `${row.incidents * 8}px`, borderRadius: 4, background: row.month === 'Feb' ? '#f59e0b' : '#7c3aed' }} />
+                <span style={{ fontSize: '0.55rem', color: '#64748b', fontWeight: 700 }}>{row.month}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* SHADOW AI TOOLS & MULTI-CLOUD REGISTRY INVENTORY */}
         <div className="card">
           <div className="card-title">🤖 Active Shadow AI Discovery & Registry</div>
