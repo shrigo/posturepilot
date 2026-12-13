@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import { useClient } from '@/context/ClientContext';
 import ModuleCockpitCard, { ModuleCockpitConfig } from '@/components/ModuleCockpitCard';
 import {
@@ -185,6 +186,16 @@ export default function Php2ShellPage() {
             </div>
           </div>
         </div>
+        <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+        <Link
+          href="/dashboard/high-visibility"
+          style={{
+            fontSize: '0.78rem', fontWeight: 800, color: '#9f1239', textDecoration: 'none',
+            background: '#fff', border: '1px solid #fecaca', padding: '0.5rem 0.9rem', borderRadius: 8,
+          }}
+        >
+          All topics
+        </Link>
         <button
           onClick={runCodebaseScan}
           disabled={scanning}
@@ -197,6 +208,7 @@ export default function Php2ShellPage() {
         >
           {scanning ? 'Scanning codebase…' : 'Scan codebase'}
         </button>
+        </div>
       </div>
 
       <div className="grid-4" style={{ marginBottom: '1.25rem' }}>

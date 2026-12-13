@@ -40,6 +40,26 @@ const routeMetadata: Record<string, { title: string; subtitle?: string }> = {
     title: 'High Visibility',
     subtitle: 'PHP2Shell, Git, Oracle, Fortinet, Microsoft 365, and rogue AI agents since October',
   },
+  '/dashboard/high-visibility/git': {
+    title: 'Git',
+    subtitle: 'November 10, 2026 release · CVE-2026-111760 and five related fixes',
+  },
+  '/dashboard/high-visibility/oracle': {
+    title: 'Oracle',
+    subtitle: 'October 20, 2026 Critical Patch Update · six issues scored 10.0',
+  },
+  '/dashboard/high-visibility/fortinet': {
+    title: 'Fortinet',
+    subtitle: 'FortiManager, FortiAnalyzer, and FortiMail on the KEV list',
+  },
+  '/dashboard/high-visibility/m365': {
+    title: 'Microsoft 365',
+    subtitle: 'Outlook and Exchange KEV items, plus the October 15 application sign-in wave',
+  },
+  '/dashboard/high-visibility/agents': {
+    title: 'Rogue AI agents',
+    subtitle: 'Third-party and internal agents in banking apps since October 22',
+  },
   '/dashboard/php2shell': {
     title: 'PHP2Shell',
     subtitle: 'CVE-2026-109618 and CVE-2026-109619 severity, hidden PHP runtimes, and patch status',

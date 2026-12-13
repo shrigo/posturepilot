@@ -462,6 +462,15 @@ export function watchCampaignAssets(campaign: WatchCampaign, clientKey: string):
   return campaign.assets[clientKey] ?? campaign.assets.WELLS ?? [];
 }
 
+export function campaignHref(campaign: WatchCampaign) {
+  if (campaign.id === 'php2shell') return '/dashboard/php2shell';
+  return `/dashboard/high-visibility/${campaign.id}`;
+}
+
+export function getWatchCampaign(slug: string) {
+  return WATCH_CAMPAIGNS.find(campaign => campaign.id === slug);
+}
+
 export function highVisibilitySummary(clientKey: string) {
   const phpOpen = php2shellSummary(clientKey).open > 0;
   let open = 0;
